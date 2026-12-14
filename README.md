@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Amazon data with Python or curl. You can search products by keyword, read product details and customer reviews, and get a category's best sellers list. You need one EveryInfra API key. You do not need an Amazon account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 to $2.24 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Amazon API has 10 capabilities, all listed on the platform page: <https://everyinfra.com/en/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+This repo reads public Amazon data with Python or curl. You can search products by keyword, read product details and customer reviews, and get a category's best sellers list. You need one EveryInfra API key. You do not need an Amazon account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 to $2.24 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Amazon API has 10 capabilities, all listed on the platform page: <https://everyinfra.com/en/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -22,7 +22,7 @@ python main.py bestsellers "https://www.amazon.com/Best-Sellers-Sports-Outdoors/
 - Take the product link from the `url` field of a `search` result, for example https://www.amazon.com/dp/<ASIN>.
 - For `bestsellers`, pass the full link of an Amazon best sellers category page (it contains /zgbs/). Open a category on amazon.com/Best-Sellers to get it.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -60,7 +60,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_mcp>
 
 ### Price
 
@@ -72,8 +72,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `bestsellers` | $1.39 |
 
 - Billing is per call, about $0.0014 to $0.0022 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
-- Prices for the other 6 Amazon capabilities are on the platform page: <https://everyinfra.com/en/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_pricing>
+- Prices for the other 6 Amazon capabilities are on the platform page: <https://everyinfra.com/en/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -104,7 +104,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `rating_scale` | Maximum of rating in the same row: 5 for five-star scales, 10 for ten-point scales. |
 | `description` | Summary or description, usually shorter than text. |
 
-All parameters and fields: <https://everyinfra.com/en/amazon-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+All parameters and fields: <https://everyinfra.com/en/amazon-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_fields_search>
 
 #### `profile` (profile or object details)
 
@@ -130,7 +130,7 @@ All parameters and fields: <https://everyinfra.com/en/amazon-api/search?utm_sour
 | `bestseller_ranks` | Best Sellers ranks (search, profile): each item has rank and category, one entry per category; the rank at read time, not a sales figure. |
 | `rating_scale` | Maximum of rating in the same row: 5 for five-star scales, 10 for ten-point scales. |
 
-All parameters and fields: <https://everyinfra.com/en/amazon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+All parameters and fields: <https://everyinfra.com/en/amazon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_fields_profile>
 
 #### `reviews` (reviews)
 
@@ -154,7 +154,7 @@ All parameters and fields: <https://everyinfra.com/en/amazon-api/profile?utm_sou
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `rating_scale` | Maximum of rating in the same row: 5 for five-star scales, 10 for ten-point scales. |
 
-All parameters and fields: <https://everyinfra.com/en/amazon-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+All parameters and fields: <https://everyinfra.com/en/amazon-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_fields_reviews>
 
 #### `bestsellers` (bestsellers)
 
@@ -172,7 +172,7 @@ All parameters and fields: <https://everyinfra.com/en/amazon-api/reviews?utm_sou
 | `rating_scale` | Maximum of rating in the same row: 5 for five-star scales, 10 for ten-point scales. |
 | `price` | Price as a number without a currency symbol; see currency. |
 
-All parameters and fields: <https://everyinfra.com/en/amazon-api/bestsellers?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+All parameters and fields: <https://everyinfra.com/en/amazon-api/bestsellers?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_fields_bestsellers>
 
 ### FAQ
 
@@ -182,11 +182,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_faq>
 
 **Can I connect the Amazon API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_faq>.
 
 **What legal points apply when I use Amazon data?**
 
@@ -207,7 +207,7 @@ The EveryInfra Amazon API has 10 capabilities:
 - rank overview
 - keyword intersections
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=en_faq>
 
 ### Tested
 
@@ -222,7 +222,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Amazon 公开数据：按关键词搜商品，读商品详情和买家评价，看类目畅销榜。只需一把 EveryInfra API Key，不用 Amazon 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39 到 $2.24，失败和空结果不收费。Amazon 共 10 个能力：<https://everyinfra.com/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+本仓库用 Python 或 curl 读 Amazon 公开数据：按关键词搜商品，读商品详情和买家评价，看类目畅销榜。只需一把 EveryInfra API Key，不用 Amazon 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39 到 $2.24，失败和空结果不收费。Amazon 共 10 个能力：<https://everyinfra.com/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -240,7 +240,7 @@ python main.py bestsellers "https://www.amazon.com/Best-Sellers-Sports-Outdoors/
 - 商品链接用 `search` 结果里的 `url`，形如 https://www.amazon.com/dp/<ASIN>。
 - `bestsellers` 传 Amazon 类目畅销榜的完整链接（链接里带 /zgbs/），在 amazon.com/Best-Sellers 页面点进类目就能拿到。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -278,7 +278,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -290,8 +290,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 畅销榜 | `bestsellers` | $1.39 |
 
 - 按调用次数计费，每次约 $0.0014 到 $0.0022；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
-- Amazon 其他 6 个能力的单价见平台页 <https://everyinfra.com/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_pricing>
+- Amazon 其他 6 个能力的单价见平台页 <https://everyinfra.com/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -322,7 +322,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `rating_scale` | 上一列 `rating` 的满分。 |
 | `description` | 简介或描述，通常比 text 短。 |
 
-完整参数和字段：<https://everyinfra.com/amazon-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+完整参数和字段：<https://everyinfra.com/amazon-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_fields_search>
 
 #### `profile`（主页或对象详情）
 
@@ -348,7 +348,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `bestseller_ranks` | Best Sellers 排名列表（search / profile）：每项含 rank（名次）和 category（所在类目），同一商品在不同类目的名次分开列；是采集时的名次，不是销量。 |
 | `rating_scale` | 上一列 `rating` 的满分。 |
 
-完整参数和字段：<https://everyinfra.com/amazon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+完整参数和字段：<https://everyinfra.com/amazon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_fields_profile>
 
 #### `reviews`（评价）
 
@@ -372,7 +372,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `rating_scale` | 上一列 `rating` 的满分。 |
 
-完整参数和字段：<https://everyinfra.com/amazon-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+完整参数和字段：<https://everyinfra.com/amazon-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_fields_reviews>
 
 #### `bestsellers`（畅销榜）
 
@@ -390,7 +390,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `rating_scale` | 上一列 `rating` 的满分。 |
 | `price` | 价格数值，不含货币符号；币种见 currency。 |
 
-完整参数和字段：<https://everyinfra.com/amazon-api/bestsellers?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+完整参数和字段：<https://everyinfra.com/amazon-api/bestsellers?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_fields_bestsellers>
 
 ### 常见问题
 
@@ -400,11 +400,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_faq>
 
 **能把 Amazon 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_faq>。
 
 **用 Amazon 数据要注意哪些合规问题？**
 
@@ -412,7 +412,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Amazon 的哪些数据？**
 
-Amazon 有 10 个能力：关键词搜索、主页或对象详情、评价、畅销榜、卖家搜索、关键词排名、竞品商品、关键词搜索量、批量商品排名概览、多个商品的共同关键词。每个能力的参数和返回字段见平台页 <https://everyinfra.com/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api>
+Amazon 有 10 个能力：关键词搜索、主页或对象详情、评价、畅销榜、卖家搜索、关键词排名、竞品商品、关键词搜索量、批量商品排名概览、多个商品的共同关键词。每个能力的参数和返回字段见平台页 <https://everyinfra.com/amazon-api?utm_source=github&utm_medium=example_repo&utm_campaign=amazon-api&utm_content=zh_faq>
 
 ### 实测记录
 
